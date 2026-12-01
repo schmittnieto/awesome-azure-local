@@ -43,10 +43,30 @@ jobs:
           # turning the branch red every time an external link rots.
           fail: ${{ github.event_name == 'pull_request' }}
 
-      - name: Open an issue when links are broken
+      # Keep a single open broken-links issue: update it on each failing run
+      # instead of opening a new one, and close it once every link passes.
+      - name: Find the open broken-links issue
+        id: issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label broken-links --state open --limit 1 --json number --jq '.[0].number // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the issue when links are broken
         if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code != 0
         uses: peter-evans/create-issue-from-file@v5
         with:
           title: Broken links found in README
           content-filepath: ./lychee/out.md
           labels: broken-links, automated
+          issue-number: ${{ steps.issue.outputs.number }}
+
+      - name: Close the issue when all links pass
+        if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code == 0 && steps.issue.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue close "${{ steps.issue.outputs.number }}" --repo "$GITHUB_REPOSITORY" \
+            --comment "All links pass in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."

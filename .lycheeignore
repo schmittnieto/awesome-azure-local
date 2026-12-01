@@ -26,8 +26,14 @@ techcommunity\.microsoft\.com/blog/azurearcblog/whats-new-with-sovereign-private
 techcommunity\.microsoft\.com/blog/azurearcblog/build-intelligent-physical-systems-with-azure-local-preview-on-nvidia-jetson/4574150
 
 # Dell returns 403 to GitHub-hosted runners on both shop and support pages,
-# even though the same URLs load from other networks.
+# even though the same URLs load from other networks. The delltechnologies.com
+# asset PDFs sit behind the same Akamai bot protection.
 www\.dell\.com/
+www\.delltechnologies\.com/asset/
+
+# Nerdio is behind Cloudflare. The page loads with curl and in browsers, but
+# GitHub-hosted runners get 403 or 500.
+getnerdio\.com/azure-local/
 
 # Redirects to an HPE XML manifest whose TLS chain the link checker
 # intermittently rejects, while curl and browsers accept it.
