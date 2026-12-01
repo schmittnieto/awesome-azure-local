@@ -73,8 +73,11 @@ The November 2026 release is a small one after the large 2610 feature release. I
 #### GPU management
 - GPU management in the Azure portal no longer requires running the Edge machine creation script, which removes a manual step from GPU setup.
 
-#### Azure Migrate
-- [Azure Migrate for Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/migrate/migrate-whats-new?wt.mc_id=MVP_579217) updates release on a separate cadence and don't require an Azure Local version upgrade.
+#### Azure Catalyst (formerly Azure Migrate)
+- Azure Migrate is now **Azure Catalyst**. Existing migration capabilities don't change, and the Azure portal, tools and parts of the docs still show the old name for now.
+- Azure Local migrations now run in the unified Azure Catalyst experience for both [VMware](https://learn.microsoft.com/en-us/azure/azure-local/migrate/migrate-vmware-replicate?wt.mc_id=MVP_579217) and [Hyper-V](https://learn.microsoft.com/en-us/azure/azure-local/migrate/migrate-hyperv-replicate?wt.mc_id=MVP_579217) VMs.
+- [Migrate VMs to Azure Local in Azure Government (preview)](https://learn.microsoft.com/en-us/azure/azure-local/migrate/migrate-azure-government?wt.mc_id=MVP_579217) for VMware and Hyper-V, with metadata stored in US Gov Virginia or US Gov Arizona.
+- [Azure Catalyst for Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/migrate/migrate-whats-new?wt.mc_id=MVP_579217) updates release on a separate cadence and don't require an Azure Local version upgrade.
 
 #### Known issues
 - Microsoft lists **no known issues specific to version 2611** in the current release notes.
