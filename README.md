@@ -8,7 +8,7 @@ A curated list of links and resources for **Azure Local** and its related techno
 ## Table of Contents
 
 - [Official](#official)
-  - [What's new in Azure Local?](#whats-new-in-azure-local-version-2610)
+  - [What's new in Azure Local?](#whats-new-in-azure-local-version-2611)
   - [Azure Local](#azure-local)  
   - [AVD](#avd)  
   - [AKS](#aks)  
@@ -46,72 +46,47 @@ A curated list of links and resources for **Azure Local** and its related techno
 ## Official  
 *Only official links published or maintained by Microsoft or Azure.*
 
-### What's new in Azure Local (version 2610)
+### What's new in Azure Local (version 2611)
 
-[What's new in hyperconverged deployments of Azure Local?](https://learn.microsoft.com/en-us/azure/azure-local/whats-new?view=azloc-2610&wt.mc_id=MVP_579217)
+[What's new in hyperconverged deployments of Azure Local?](https://learn.microsoft.com/en-us/azure/azure-local/whats-new?view=azloc-2611&wt.mc_id=MVP_579217)
 
-**Version:** 12.2610.1004.41
-**Availability date:** October 22, 2026
-**OS build:** 26100.33650
+**Version:** 12.2611.1004.9
+**Availability date:** November 20, 2026
+**OS build:** 26100.33822
 
-The October 2026 release is a feature release with a strong focus on SAN and connectivity. Rack aware clusters now work with disaggregated SAN deployments, and existing instances can change their outbound connectivity after deployment, including Azure Arc gateway and private path. Confidential VMs with AMD SEV-SNP reach general availability.
+The November 2026 release is a small one after the large 2610 feature release. It brings a new OS build, runtime updates, simpler GPU management in the Azure portal and 17 reliability fixes. New deployments use 2611 by default.
 
 #### Before you update
-- If the `AzureEdgeAlerts` extension is installed, update it to version **12.2607.5.0** or later before updating Azure Local to 2610.
+- Updates to 2610 and 2611 temporarily require **2609** as an intermediate step. Instances running a version earlier than 2609 must update to 2609 first.
 
 #### Platform and OS
-- All new and existing Azure Local deployments run OS version **26100.33650**, available through the Azure portal.
-- Requires drivers compatible with OS **26100.33650** or Windows Server 2025.
-- Integrated System and Premier solution hardware from the Azure Local Catalog includes the OS preinstalled.
-- Work with the OEM to obtain a matching OS image and driver package when needed.
-- Composed ISO releases now follow a semiannual cadence aligned with OEM validation cycles.
+- All new and existing Azure Local deployments run OS version **26100.33822**, available through the Azure portal.
+- Requires drivers compatible with OS **26100.33822** or Windows Server 2025.
+- Integrated System and Premier solution hardware from the Azure Local Catalog includes the OS preinstalled. Work with the OEM to obtain a matching OS image and driver package when needed.
+- The 2610 train also gets the same OS build through the November security update **12.2610.1004.55**.
 
 #### Runtime updates
-- Platform updated to **.NET 8.0.32** for both .NET Runtime and ASP.NET Core.
-- Includes **.NET 10.0.13** for both .NET Runtime and ASP.NET Core.
-- PowerShell moves to version **7.6.6**, built on .NET 10.
+- Platform updated to **.NET 8.0.34** for both .NET Runtime and ASP.NET Core.
+- Includes **.NET 10.0.15** for both .NET Runtime and ASP.NET Core.
+- PowerShell moves to version **7.6.10**, built on .NET 10.
 
-#### SAN and rack aware clusters
-- [Rack aware clusters with SAN (preview)](https://learn.microsoft.com/en-us/azure/azure-local/deploy/deploy-rack-aware-cluster-storage-area-network?view=azloc-2610&wt.mc_id=MVP_579217) protect workloads across two rooms with synchronized storage replication and independent compute and storage management.
-- The Azure portal deployment wizard can now configure a disk witness for SAN deployments.
-- The deployment wizard can also configure iSCSI for each node, which removes manual setup from SAN deployments.
-
-#### Connectivity after deployment
-- [Update proxy settings (preview)](https://learn.microsoft.com/en-us/azure/azure-local/manage/update-proxy-settings?view=azloc-2610&wt.mc_id=MVP_579217) changes how an existing instance routes outbound traffic.
-- [Enable Azure Arc gateway after deployment (preview)](https://learn.microsoft.com/en-us/azure/azure-local/manage/enable-arc-gateway-after-deployment?view=azloc-2610&wt.mc_id=MVP_579217) on an existing instance.
-- [Move from public path to private path connectivity (preview)](https://learn.microsoft.com/en-us/azure/azure-local/manage/move-public-path-to-private-path?view=azloc-2610&wt.mc_id=MVP_579217) without redeploying the instance.
-
-#### Security
-- Confidential VMs powered by AMD SEV-SNP on AMD Genoa platforms are now generally available.
-- The [security baseline](https://learn.microsoft.com/en-us/azure/azure-local/manage/manage-secure-baseline?view=azloc-2610&wt.mc_id=MVP_579217) grows from 408 to **429** evaluated settings, with more CIS and DISA STIG coverage.
-- Security baseline settings can now be customized while drift control keeps enforcing them. Guardrails keep the settings critical to system integrity protected.
-- The Application Control cmdlets are renamed to match App Control for Business. Existing scripts keep working.
-
-#### Update management
-- The operating system and OEM firmware and drivers can now be updated in a single Cluster-Aware Updating (CAU) run.
-- Starting in November 2026, OS cumulative updates and .NET updates ship in the same week as Patch Tuesday as security updates, without waiting for a cumulative or feature release.
-
-#### Management and operations
-- The Azure portal now creates a Provisioned Machine resource for each Azure Arc-enabled server in the cluster, using the same name. These resources are managed automatically and shouldn't be deleted.
-- [Built-in infrastructure RBAC roles (preview)](https://learn.microsoft.com/en-us/azure/azure-local/manage/assign-infrastructure-rbac-roles?view=azloc-2610&wt.mc_id=MVP_579217) separate infrastructure administration from workload administration. They currently apply only to GPU infrastructure.
-- The new `SANDiagnostics` log collection role gathers MPIO, Fibre Channel, iSCSI and Cluster Shared Volume diagnostics.
-- The new [`Get-SolutionHealthSummary`](https://learn.microsoft.com/en-us/azure/azure-local/manage/use-get-solution-health-summary-powershell-command?view=azloc-2610&wt.mc_id=MVP_579217) cmdlet returns a short summary of the latest solution health check, highlighting critical and important issues.
-- The US Gov Arizona region is now available in preview, with support up to Impact Level 5 (IL5).
+#### GPU management
+- GPU management in the Azure portal no longer requires running the Edge machine creation script, which removes a manual step from GPU setup.
 
 #### Azure Migrate
-- Migrations from VMware and Hyper-V can now reuse the existing Azure Arc-enabled server resource, so tags, RBAC assignments, Azure Policy, monitoring settings and VM extensions carry over to the Azure Local VM.
-- Azure Migrate updates release on a separate cadence and don't require an Azure Local version upgrade.
+- [Azure Migrate for Azure Local](https://learn.microsoft.com/en-us/azure/azure-local/migrate/migrate-whats-new?wt.mc_id=MVP_579217) updates release on a separate cadence and don't require an Azure Local version upgrade.
 
 #### Known issues
-- Microsoft lists **no known issues specific to version 2610** in the current release notes.
+- Microsoft lists **no known issues specific to version 2611** in the current release notes.
 
 #### Fixed issues
-- Fixed Storage Spaces Direct cache configuration on all-flash and hybrid clusters, where deployment and node repair applied unsupported cache settings and left cache disks unclaimed.
-- Fixed Network Controller dependencies failing to load during solution updates, which broke SDN workload connectivity and network security policy enforcement.
-- Fixed supported replacement drives and drives on newly added nodes being quarantined incorrectly.
-- Fixed multiple solution updates starting or resuming at the same time and conflicting with each other.
-- Fixed stale Arc Resource Bridge health alerts blocking updates on healthy clusters.
-- See the [Azure Local 2610 fixed issues](https://learn.microsoft.com/en-us/azure/azure-local/known-issues?view=azloc-2610&wt.mc_id=MVP_579217#fixed-issues-for-version-2610) release notes for the full list of 27 fixes.
+- Fixed zero-downtime updates failing when the Azure Local Deployment Orchestrator (ALDO) hit a download tool dependency.
+- Fixed multi-node deployments failing when `Add-CauClusterRole` couldn't add the Cluster-Aware Updating role.
+- Fixed storage cluster creation failing when `New-Cluster` couldn't find the Active Directory computer object.
+- Inconsistent adapter link speeds across nodes are now a critical validation error instead of a warning that let deployment continue.
+- Validation now detects overlapping management and storage IP prefixes.
+- .NET and PowerShell components are updated for CVE-2026-111497.
+- See the [Azure Local 2611 known and fixed issues](https://learn.microsoft.com/en-us/azure/azure-local/known-issues?view=azloc-2611&wt.mc_id=MVP_579217) release notes for the full list of 17 fixes.
 
 ### Azure Local
 
@@ -119,13 +94,13 @@ The October 2026 release is a feature release with a strong focus on SAN and con
   Official product page for Azure Local on the Azure website.  
 - [What is Azure Local (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/overview?wt.mc_id=MVP_579217)  
   Introduction to Azure Local (formerly Azure Stack HCI) and its core components.  
-- [Disaggregated deployments of Azure Local (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/overview/disaggregated-overview?view=azloc-2610&wt.mc_id=MVP_579217)  
+- [Disaggregated deployments of Azure Local (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/overview/disaggregated-overview?view=azloc-2611&wt.mc_id=MVP_579217)  
   Overview of Azure Local deployments that use SAN storage connected to Azure, with support for single-machine and clustered environments.  
 - [What is new in Azure Local (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/whats-new?wt.mc_id=MVP_579217)  
   Lists the latest features and improvements available in Azure Local.  
 - [Azure Local Deployment (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/deploy/deployment-introduction?wt.mc_id=MVP_579217)  
   First article in a series that describes how to deploy Azure Local.  
-- [External SAN Storage for Azure Local (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/deploy/enable-external-storage?view=azloc-2610&wt.mc_id=MVP_579217)
+- [External SAN Storage for Azure Local (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/deploy/enable-external-storage?view=azloc-2611&wt.mc_id=MVP_579217)
   GA support for external Fibre Channel SAN storage in Azure Local 2604 and later, including MPIO, cluster validation, CSV integration, and Storage Path configuration.
 - [Azure Local Pricing](https://azure.microsoft.com/en-us/pricing/details/azure-local/?wt.mc_id=MVP_579217)  
   Overview of licensing options, cost model, and subscription details.  
@@ -151,6 +126,12 @@ The October 2026 release is a feature release with a strong focus on SAN and con
   This article explains Software Defined Networking (SDN) enabled by Azure Arc on Azure Local. It describes SDN management methods, guidance on when to use each approach, and outlines supported and unsupported SDN scenarios.  
 - [What's new in Azure Local for distributed locations (Tech Community)](https://techcommunity.microsoft.com/blog/azurearcblog/what%E2%80%99s-new-in-azure-local-cloud-infrastructure-for-distributed-locations-enabled/4469773?wt.mc_id=MVP_579217)  
   Summary of Azure Ignite 2025 announcements highlighting SAN support (Preview), rack aware clustering (Preview), NVIDIA RTX PRO 6000 Blackwell Server Edition GPU support (GA), Azure Local for larger deployments (Preview), network segmentation (GA) and local identity with Azure Key Vault (Preview).
+- [What's new with Sovereign Private Cloud at Microsoft Ignite 2026 (Tech Community)](https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886?wt.mc_id=MVP_579217)  
+  Summary of Azure Local announcements at Ignite 2026: Foundry Local on Azure Local (GA, with agent service and guardrails in preview), Confidential VMs with AMD SEV-SNP (GA), Intel TDX Confidential VMs (Preview), SQL Server on Azure Local (GA), DocumentDB and Blob Storage on Azure Local (Preview), GitHub Enterprise Local (GA), connected to disconnected deployments (Preview), upcoming NVIDIA HGX B300 support and multitenancy (coming soon).
+- [Build intelligent physical systems with Azure Local (preview) on NVIDIA Jetson (Tech Community)](https://techcommunity.microsoft.com/blog/azurearcblog/build-intelligent-physical-systems-with-azure-local-preview-on-nvidia-jetson/4574150?wt.mc_id=MVP_579217)  
+  Ignite 2026 update for Azure Local on small form factor hardware (version 2610), which now runs on arm64 for the first time. Adds the NVIDIA Jetson AGX Thor Developer Kit in public preview with a Microsoft-provided Ubuntu image, GPUs managed as Azure resources with metrics in Azure Monitor, Wi-Fi configuration from Azure and image-based A/B OS updates with automatic rollback. Foundry Local, Azure IoT Operations and AKS at the edge support arm64. Getting started steps are in the [small form factor overview (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/small-form-factor/small-form-factor-overview?view=azloc-2611&wt.mc_id=MVP_579217).
+- [Microsoft Ignite 2026 Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/)  
+  Official list of all Ignite 2026 announcements. Hybrid highlights include DocumentDB on Azure Local and enabled by Azure Arc (Preview), flex nodes that extend AKS clusters to servers outside Azure (Preview) and Windows Server 2028 (Preview through the Windows Server Insider Program).
 - [Private Endpoints on Azure Local (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/deploy/about-private-endpoints?wt.mc_id=MVP_579217)  
   Overview of Azure Private Endpoints on Azure Local, including supported and unsupported scenarios, connectivity requirements, and key considerations for secure access to Azure services from on-premises environments.
 
@@ -282,7 +263,7 @@ The October 2026 release is a feature release with a strong focus on SAN and con
 
 - [Everpure - Azure Local Landing Page](https://support.purestorage.com/bundle/m_microsoft_platform_guide/page/Solutions/Microsoft_Platform_Guide/topics/concept/c_azure_local.html)  
   Everpure FlashArray landing page for Azure Local with product information and references.
-- [Everpure and Azure Local Supportability (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/concepts/san-requirements?view=azloc-2610&tabs=Everpure-support&wt.mc_id=MVP_579217)
+- [Everpure and Azure Local Supportability (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/concepts/san-requirements?view=azloc-2611&tabs=Everpure-support&wt.mc_id=MVP_579217)
   
 ---
 
@@ -469,8 +450,8 @@ The October 2026 release is a feature release with a strong focus on SAN and con
 | ~~[Windows Server Summit 2026](https://techcommunity.microsoft.com/event/windowsserver-events/windows-server-summit-2026/4501032?wt.mc_id=MVP_579217)~~ | Free virtual event covering Windows Server 2025 in practice, networking updates, server management roadmap and tooling, hybrid scenarios with Azure Arc, and an early look at Windows Server vNext. | Free | Yes | May 11–13, 2026 |
 | ~~[Hybrid Platform Conference - Amsterdam (Netherlands)](https://www.hybridplatformcon.com/physical.html)~~ | One-day in-person event focused on Azure Local, Windows Server, hybrid cloud and AI workloads, bringing together Microsoft engineers, MVPs, partners and practitioners. | From €99 early bird | No | September 28, 2026 |
 | ~~[CDC Germany 2026 - Hanau (Germany)](https://www.cdc-germany.de/)~~ | Two-day Cloud & Datacenter Conference focused on real-world Microsoft infrastructure topics such as Azure Local, Windows Server, Hyper-V and Hybrid Cloud. | €499–€999 (net, depending on ticket type) | No | September 30 – October 1, 2026 |
-| [Microsoft Ignite 2026 - San Francisco (USA)](https://register.ignite.microsoft.com/) | Flagship Microsoft conference at Moscone Center with the yearly round of Azure Local and hybrid cloud announcements. | 2325 $ | Yes (Digital pass is **Free**) | November 17-20, 2026 |
-| [HybrIT 2026 - Würzburg (Germany)](https://www.manfredhelber.de/hybrit-conference/) | Two-day conference in **German** on Microsoft hybrid cloud with a strong Azure Local focus, from roadmap and Rack Aware Cluster to disconnected operations, AVD on Azure Local and Azure Migrate. Windows Server 2025 and vNext are also on the agenda. | 399 € Early Bird / 699 € Supporter (plus VAT) | No | November 25-26, 2026 |
+| ~~[Microsoft Ignite 2026 - San Francisco (USA)](https://register.ignite.microsoft.com/)~~ | Flagship Microsoft conference at Moscone Center with the yearly round of Azure Local and hybrid cloud announcements. | ~~2325 $~~ | ~~Yes (Digital pass is **Free**)~~ | ~~November 17-20, 2026~~ |
+| ~~[HybrIT 2026 - Würzburg (Germany)](https://www.manfredhelber.de/hybrit-conference/)~~ | Two-day conference in **German** on Microsoft hybrid cloud with a strong Azure Local focus, from roadmap and Rack Aware Cluster to disconnected operations, AVD on Azure Local and Azure Migrate. Windows Server 2025 and vNext are also on the agenda. | ~~399 € Early Bird / 699 € Supporter (plus VAT)~~ | ~~No~~ | ~~November 25-26, 2026~~ |
 
 
 <!-- AWESOMEAZURELOCAL:END -->

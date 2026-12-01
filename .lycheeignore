@@ -16,6 +16,15 @@ www\.hpe\.com/psnow/doc/a50008245enw
 www\.hpe\.com/us/en/alliance/microsoft/azurelocal\.html
 community\.hpe\.com/t5/alliances/
 
+# YouTube channel and playlist links load with curl and in browsers, but the
+# link checker fails on them with an HTTP/2 protocol error.
+(www\.)?youtube\.com/
+
+# Tech Community posts from Ignite 2026. They load in browsers but return 403
+# to curl. Older Tech Community links pass in CI, so only these are skipped.
+techcommunity\.microsoft\.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886
+techcommunity\.microsoft\.com/blog/azurearcblog/build-intelligent-physical-systems-with-azure-local-preview-on-nvidia-jetson/4574150
+
 # Dell returns 403 to GitHub-hosted runners on both shop and support pages,
 # even though the same URLs load from other networks.
 www\.dell\.com/
