@@ -57,6 +57,7 @@ A curated list of links and resources for **Azure Local** and its related techno
 The 2611 release is a small one after the large 2610 feature release. It brings runtime updates, simpler GPU management in the Azure portal and 19 fixes. Version 12.2611.1004.12 adds the December 2026 security update and is the default for new deployments.
 
 #### Before you update
+- If the `AzureEdgeAlerts` extension is installed, update it to version **12.2607.5.0** or later before updating Azure Local to 2610 or later.
 - The temporary 2609 intermediate step for the older .NET installer is no longer required as of 12.2611.1004.10 and 12.2610.1004.57. Check the update offered for your installed build and OEM configuration.
 
 #### Platform and OS
