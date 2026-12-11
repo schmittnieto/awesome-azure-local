@@ -50,25 +50,26 @@ A curated list of links and resources for **Azure Local** and its related techno
 
 [What's new in hyperconverged deployments of Azure Local?](https://learn.microsoft.com/en-us/azure/azure-local/whats-new?view=azloc-2611&wt.mc_id=MVP_579217)
 
-**Version:** 12.2611.1004.9
-**Availability date:** November 20, 2026
-**OS build:** 26100.33822
+**Version:** 12.2611.1004.12
+**Availability date:** December 10, 2026
+**OS build:** 26100.34029
 
-The November 2026 release is a small one after the large 2610 feature release. It brings a new OS build, runtime updates, simpler GPU management in the Azure portal and 17 reliability fixes. New deployments use 2611 by default.
+The 2611 release is a small one after the large 2610 feature release. It brings runtime updates, simpler GPU management in the Azure portal and 19 fixes. Version 12.2611.1004.12 adds the December 2026 security update and is the default for new deployments.
 
 #### Before you update
-- Updates to 2610 and 2611 temporarily require **2609** as an intermediate step. Instances running a version earlier than 2609 must update to 2609 first.
+- If the `AzureEdgeAlerts` extension is installed, update it to version **12.2607.5.0** or later before updating Azure Local to 2610 or later.
+- The temporary 2609 intermediate step for the older .NET installer is no longer required as of 12.2611.1004.10 and 12.2610.1004.57. Check the update offered for your installed build and OEM configuration.
 
 #### Platform and OS
-- All new and existing Azure Local deployments run OS version **26100.33822**, available through the Azure portal.
-- Requires drivers compatible with OS **26100.33822** or Windows Server 2025.
+- Azure Local 2611 runs OS version **26100.34029** with the December security update.
+- Requires drivers compatible with OS **26100.34029** or Windows Server 2025.
 - Integrated System and Premier solution hardware from the Azure Local Catalog includes the OS preinstalled. Work with the OEM to obtain a matching OS image and driver package when needed.
-- The 2610 train also gets the same OS build through the November security update **12.2610.1004.55**.
+- The 2610 release train remains on 12.2610.1004.57 (OS build 26100.33822, November security update).
 
 #### Runtime updates
 - Platform updated to **.NET 8.0.34** for both .NET Runtime and ASP.NET Core.
-- Includes **.NET 10.0.15** for both .NET Runtime and ASP.NET Core.
-- PowerShell moves to version **7.6.10**, built on .NET 10.
+- Includes **.NET 10.0.16** for both .NET Runtime and ASP.NET Core.
+- PowerShell moves to version **7.6.11**, built on .NET 10.
 
 #### GPU management
 - GPU management in the Azure portal no longer requires running the Edge machine creation script, which removes a manual step from GPU setup.
@@ -89,7 +90,7 @@ The November 2026 release is a small one after the large 2610 feature release. I
 - Inconsistent adapter link speeds across nodes are now a critical validation error instead of a warning that let deployment continue.
 - Validation now detects overlapping management and storage IP prefixes.
 - .NET and PowerShell components are updated for CVE-2026-111497.
-- See the [Azure Local 2611 known and fixed issues](https://learn.microsoft.com/en-us/azure/azure-local/known-issues?view=azloc-2611&wt.mc_id=MVP_579217) release notes for the full list of 17 fixes.
+- See the [Azure Local 2611 known and fixed issues](https://learn.microsoft.com/en-us/azure/azure-local/known-issues?view=azloc-2611&wt.mc_id=MVP_579217) release notes for the full list of 19 fixes.
 
 ### Azure Local
 
