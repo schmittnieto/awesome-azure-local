@@ -50,21 +50,21 @@ A curated list of links and resources for **Azure Local** and its related techno
 
 [What's new in hyperconverged deployments of Azure Local?](https://learn.microsoft.com/en-us/azure/azure-local/whats-new?view=azloc-2611&wt.mc_id=MVP_579217)
 
-**Version:** 12.2611.1004.12
-**Availability date:** December 10, 2026
-**OS build:** 26100.34029
+**Version:** 12.2611.1004.13
+**Availability date:** December 17, 2026
+**OS build:** 26100.34034
 
-The 2611 release is a small one after the large 2610 feature release. It brings runtime updates, simpler GPU management in the Azure portal and 19 fixes. Version 12.2611.1004.12 adds the December 2026 security update and is the default for new deployments.
+The 2611 release is a small one after the large 2610 feature release. It brings runtime updates, simpler GPU management in the Azure portal and 19 fixes. Version 12.2611.1004.13 adds the December 2026 out-of-band OS security update (KB5143580) on top of the December security update.
 
 #### Before you update
 - If the `AzureEdgeAlerts` extension is installed, update it to version **12.2607.5.0** or later before updating Azure Local to 2610 or later.
 - The temporary 2609 intermediate step for the older .NET installer is no longer required as of 12.2611.1004.10 and 12.2610.1004.57. Check the update offered for your installed build and OEM configuration.
 
 #### Platform and OS
-- Azure Local 2611 runs OS version **26100.34029** with the December security update.
-- Requires drivers compatible with OS **26100.34029** or Windows Server 2025.
+- Azure Local 2611 runs OS version **26100.34034** with the December out-of-band security update.
+- Requires drivers compatible with OS **26100.34034** or Windows Server 2025.
 - Integrated System and Premier solution hardware from the Azure Local Catalog includes the OS preinstalled. Work with the OEM to obtain a matching OS image and driver package when needed.
-- The 2610 release train remains on 12.2610.1004.57 (OS build 26100.33822, November security update).
+- The 2610 release train moves to 12.2610.1004.59, also released on December 17 (OS build 26100.33822, November security update).
 
 #### Runtime updates
 - Platform updated to **.NET 8.0.34** for both .NET Runtime and ASP.NET Core.
@@ -172,8 +172,8 @@ The 2611 release is a small one after the large 2610 feature release. It brings 
 
 - [Back up Azure Local virtual machines with Azure Backup Server (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/backup/back-up-azure-stack-hyperconverged-infrastructure-virtual-machines?wt.mc_id=MVP_579217)  
   How to back up virtual machines on Azure Local by using Microsoft Azure Backup Server.  
-- [Azure Site Recovery on Azure Local (preview) (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/manage/azure-site-recovery?wt.mc_id=MVP_579217)  
-  Guide to protect Windows and Linux workloads on Azure Local during a disaster.  
+- [Azure Site Recovery on Azure Local (Microsoft Docs)](https://learn.microsoft.com/en-us/azure/azure-local/manage/azure-site-recovery?wt.mc_id=MVP_579217)  
+  Guide to protect Windows and Linux workloads on Azure Local during a disaster. Generally available for supported VMs in connected deployments.  
 
 ### GitHub Repositories
 
